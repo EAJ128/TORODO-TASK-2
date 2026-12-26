@@ -20,3 +20,22 @@ File name, what it creates, and why a check in JavaScript alone could not stop d
 ## One thing I learned
 
 Two or three sentences.
+
+
+## COMPLAINTS CORRECTION
+
+**C2. Customer (Mehul), WhatsApp, 28 Nov**
+> Your board at Vijay Nagar says "Fri-Sat open till 12". But the site does not show any 11 pm slot on Saturday. Is the board wrong?
+
+=> I Corrected it by including the lateClose for friday and saturdays in slots.js
+
+
+**C3. Owner, 29 Nov**
+> I checked the money. A Thursday 5 pm game was charged Rs 800. 5 pm is peak, it should be Rs 1,400.
+
+=> Corrected it by increasing the timing for peak pricing in pricing.js
+
+**C5. Customer (Pooja), email, 28 Nov**
+> I typed my number as +91 98xxx xxxxx and it said "Please give a valid 10-digit Indian mobile number". It is valid! It only worked when I removed +91.
+
+=> Included a line in phone to accept +91 values but retuen only the standard 10 values
