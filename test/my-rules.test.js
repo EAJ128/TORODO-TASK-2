@@ -19,3 +19,14 @@ test('example: the health check answers', async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(res.body, { ok: true });
 });
+
+test('section 1: Vijay Nagar has the 23:00 slot on Friday and Saturday only', async () => {
+  const lastStart = async (date) => {
+    const res = await app.get(`/api/slots?pitch=VN-C1&date=${date}`);
+    return res.body.slots.at(-1).start;
+  };
+  assert.equal(await lastStart('2026-12-17'), '22:00'); // Thursday
+  assert.equal(await lastStart('2026-12-18'), '23:00'); // Friday
+  assert.equal(await lastStart('2026-12-19'), '23:00'); // Saturday
+  assert.equal(await lastStart('2026-12-20'), '22:00'); // Sunday
+});

@@ -5,7 +5,7 @@ and two complaints can point to the same bug.
 
 | # | Complaint(s) | Symptom (what people saw) | Root cause (file, function, why it was wrong) | Fix | Test that proves it |
 | --- | --- | --- | --- | --- | --- |
-| 1 | C? | | | | `test/...test.js`: "test name" |
+| 1 | C2 | No 11 pm slot on Saturday at Vijay Nagar, although the board says open till 12 | `src/slots.js`, `openHours`: it used only `venue.closes` and ignored `venue.lateClose` (Fri and Sat) | Use `lateClose.closes` when the date's weekday is in `lateClose.days` | `test/my-rules.test.js`: "section 1: Vijay Nagar has the 23:00 slot on Friday and Saturday only" |
 | 2 | | | | | |
 
 ## The migration I added
